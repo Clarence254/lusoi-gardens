@@ -5,6 +5,9 @@ interface Props {
   buttonText: string;
   buttonHref?: string;
   buttonTarget?: '_blank' | '_self';
+  secondButtonText?: string;
+  secondButtonHref?: string;
+  secondButtonDownload?: boolean;
 }
 
 const {
@@ -13,6 +16,9 @@ const {
   buttonText,
   buttonHref = '/contact',
   buttonTarget,
+  secondButtonText,
+  secondButtonHref,
+  secondButtonDownload,
 } = Astro.props;
 
 const rel = buttonTarget === '_blank' ? 'noopener noreferrer' : undefined;
@@ -23,14 +29,34 @@ const rel = buttonTarget === '_blank' ? 'noopener noreferrer' : undefined;
     <div class="lusoi-page-cta">
       <h3>{title}</h3>
       {description && <p>{description}</p>}
-      <a
-        href={buttonHref}
-        class="btn btn-lusoi"
-        target={buttonTarget}
-        rel={rel}
-      >
-        {buttonText}
-      </a>
+      <div class="lusoi-cta-actions">
+        <a
+          href={buttonHref}
+          class="btn btn-lusoi"
+          target={buttonTarget}
+          rel={rel}
+        >
+          {buttonText}
+        </a>
+        {secondButtonText && (
+          <a
+            href={secondButtonHref}
+            class="btn btn-lusoi"
+            download={secondButtonDownload || undefined}
+          >
+            {secondButtonText}
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .lusoi-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+</style>
