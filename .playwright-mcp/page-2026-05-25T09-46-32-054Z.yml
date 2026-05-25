@@ -1,0 +1,136 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "Lusoi Gardens" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "Lusoi Gardens" [ref=e5]
+      - text: 
+      - generic [ref=e6]:
+        - list [ref=e7]:
+          - listitem [ref=e8]:
+            - link "Home" [ref=e9] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e10]:
+            - link "Stay" [ref=e11] [cursor=pointer]:
+              - /url: /cabins
+          - listitem [ref=e12]:
+            - link "Experiences" [ref=e13] [cursor=pointer]:
+              - /url: /leisure-activities
+          - listitem [ref=e14]:
+            - link "Dining" [ref=e15] [cursor=pointer]:
+              - /url: /dining
+          - listitem [ref=e16]:
+            - link "Meetings" [ref=e17] [cursor=pointer]:
+              - /url: /meetings-events
+          - listitem [ref=e18]:
+            - link "About" [ref=e19] [cursor=pointer]:
+              - /url: /about
+          - listitem [ref=e20]:
+            - link "Contact" [ref=e21] [cursor=pointer]:
+              - /url: /contact
+        - list [ref=e22]:
+          - listitem [ref=e23]:
+            - link "Book your retreat" [ref=e24] [cursor=pointer]:
+              - /url: /contact
+  - heading "Our Cabins" [level=1] [ref=e28]
+  - generic [ref=e32]:
+    - generic [ref=e33]: Accommodation
+    - heading "Family Nest Cabins" [level=2] [ref=e34]
+    - paragraph [ref=e35]: Lusoi Gardens features five beautifully designed cabins, each with two ensuite bedrooms, offering privacy and comfort for every guest. Every cottage has its own private entrance and a verandah that opens to the most spectacular views. Guests can also enjoy a cozy common lounge, complete with a welcoming fireplace where family and friends gather to bond over stories and a hot cup of cocoa.
+  - generic [ref=e73]:
+    - generic [ref=e76]:
+      - heading "Ready to Experience Lusoi Gardens?" [level=3] [ref=e77]
+      - paragraph [ref=e78]: Perfect for both intimate stays and group getaways, our cabins blend rustic charm with modern convenience, making every visit a memorable retreat.
+      - generic [ref=e79]:
+        - link "Book Your Stay" [ref=e80] [cursor=pointer]:
+          - /url: /contact
+        - link "Download Rates" [ref=e81] [cursor=pointer]:
+          - /url: /Lusoi Gardens 2026 Rates.pdf
+    - generic [ref=e86]:
+      - link [ref=e87] [cursor=pointer]:
+        - /url: https://www.tripadvisor.com/Hotel_Review-g616012-d34254532-Reviews-Lusoi_Gardens-Nyeri_Central_Province.html
+      - generic [ref=e88]:
+        - term [ref=e91]:
+          - link "TripAdvisor" [ref=e92] [cursor=pointer]:
+            - /url: https://www.tripadvisor.com/
+            - img "TripAdvisor" [ref=e93]
+        - link "Lusoi Gardens" [ref=e97] [cursor=pointer]:
+          - /url: https://www.tripadvisor.com/Hotel_Review-g616012-d34254532-Reviews-Lusoi_Gardens-Nyeri_Central_Province.html
+          - term [ref=e98]: Lusoi Gardens
+        - generic [ref=e101]:
+          - term [ref=e102]: Tripadvisor Traveler Rating
+          - definition [ref=e103]:
+            - generic [ref=e104]:
+              - generic [ref=e105]:  
+              - text: 1 review
+        - generic [ref=e108]:
+          - term [ref=e110]: Tripadvisor Ranking
+          - generic [ref=e112]:
+            - generic [ref=e113]:
+              - superscript [ref=e114]: "#"
+              - text: 4 of 32
+            - text: hotels in Nyeri
+        - generic [ref=e116]:
+          - term [ref=e117]: "Recent Traveler Review:"
+          - definition [ref=e118]:
+            - list [ref=e119]:
+              - listitem [ref=e120]:
+                - text: “What a hidden countryside gem ! The cottages are clean, cozy and surrounded by beautiful scenery...”
+                - link "more" [ref=e122] [cursor=pointer]:
+                  - /url: https://www.tripadvisor.com/ShowUserReviews-g616012-d34254532-r1059648571-Lusoi_Gardens-Nyeri_Central_Province.html
+        - generic [ref=e123]:
+          - list [ref=e124]:
+            - listitem [ref=e125]:
+              - link "Read review" [ref=e126] [cursor=pointer]:
+                - /url: https://www.tripadvisor.com/Hotel_Review-g616012-d34254532-Reviews-Lusoi_Gardens-Nyeri_Central_Province.html
+          - list [ref=e127]:
+            - listitem [ref=e128]:
+              - link "Write a review" [ref=e129] [cursor=pointer]:
+                - /url: https://www.tripadvisor.com/UserReview-g616012-d34254532-Lusoi_Gardens-Nyeri_Central_Province.html
+  - contentinfo [ref=e130]:
+    - generic [ref=e132]:
+      - generic [ref=e133]:
+        - text: Naromoru, Kenya |
+        - link "View on Map" [ref=e134] [cursor=pointer]:
+          - /url: https://maps.app.goo.gl/Tu4ZtFAc9U6A7xyR9
+      - list [ref=e135]:
+        - listitem [ref=e136]:
+          - link "Facebook" [ref=e137] [cursor=pointer]:
+            - /url: https://web.facebook.com/LusoiGardensResort
+            - generic [ref=e138]: 
+        - listitem [ref=e139]:
+          - link "Instagram" [ref=e140] [cursor=pointer]:
+            - /url: https://www.instagram.com/lusoigardensresort/
+            - generic [ref=e141]: 
+        - listitem [ref=e142]:
+          - link "TripAdvisor" [ref=e143] [cursor=pointer]:
+            - /url: https://www.tripadvisor.com/Hotel_Review-g616012-d34254532-Reviews-Lusoi_Gardens-Nyeri_Central_Province.html
+            - generic [ref=e144]: 
+        - listitem [ref=e145]:
+          - link "Email" [ref=e146] [cursor=pointer]:
+            - /url: mailto:reservations@lusoigardens.com
+            - generic [ref=e147]: 
+      - generic [ref=e148]:
+        - link "+254 797 590 865" [ref=e149] [cursor=pointer]:
+          - /url: tel:+254797590865
+        - text: "|"
+        - link "+254 141 013 924" [ref=e150] [cursor=pointer]:
+          - /url: tel:+254141013924
+        - text: "|"
+        - link "reservations@lusoigardens.com" [ref=e151] [cursor=pointer]:
+          - /url: mailto:reservations@lusoigardens.com
+  - generic [ref=e154]:
+    - button "Menu" [ref=e155]:
+      - img [ref=e157]
+      - generic: Menu
+    - button "Inspect" [ref=e161]:
+      - img [ref=e163]
+      - generic: Inspect
+    - button "Audit" [ref=e165]:
+      - generic [ref=e166]:
+        - img [ref=e167]
+        - img [ref=e170]
+      - generic: Audit
+    - button "Settings" [ref=e173]:
+      - img [ref=e175]
+      - generic: Settings

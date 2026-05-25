@@ -1655,3 +1655,98 @@ section.contact-section.lusoi-contact-section {
   }
 }
 
+/* TripAdvisor selfserveprop widget */
+.lusoi-cta-ta-block .lusoi-page-cta-wrap {
+  padding-bottom: 28px;
+}
+
+.lusoi-ta-widget-wrap {
+  padding: 0 0 64px;
+  background: var(--lusoi-cream);
+  text-align: center;
+}
+
+.lusoi-ta-widget-wrap .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lusoi-ta-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #4a4a4a;
+  transition: color 0.2s ease;
+}
+
+.lusoi-ta-link:hover,
+.lusoi-ta-link:focus {
+  color: var(--lusoi-green);
+  text-decoration: none;
+}
+
+.lusoi-ta-link img {
+  max-width: 180px;
+  width: 100%;
+  height: auto;
+}
+
+.lusoi-ta-link-text {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* WhatsApp floating button (all pages except /contact) */
+.lusoi-whatsapp-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lusoi-whatsapp-fab:hover,
+.lusoi-whatsapp-fab:focus {
+  color: #fff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
+  outline: none;
+}
+
+.lusoi-whatsapp-fab .icon-whatsapp {
+  font-size: 28px;
+  line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  .lusoi-whatsapp-fab {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .lusoi-whatsapp-fab .icon-whatsapp {
+    font-size: 26px;
+  }
+}
+

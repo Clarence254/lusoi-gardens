@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PageCta from '../components/PageCta.astro';
+import TripAdvisorWidget from '../components/TripAdvisorWidget.astro';
 ---
 
 <BaseLayout
@@ -97,10 +98,13 @@ import PageCta from '../components/PageCta.astro';
 		</div>
 	</section>
 
-	<PageCta
-		title="Ready to Experience Lusoi Gardens?"
-		description="Start planning your perfect getaway in Kenya's highlands."
-		buttonText="Make an Inquiry"
-	/>
+	<div class="lusoi-cta-ta-block">
+		<PageCta
+			title="Ready to Experience Lusoi Gardens?"
+			description="Start planning your perfect getaway in Kenya's highlands."
+			buttonText="Make an Inquiry"
+		/>
+		<TripAdvisorWidget />
+	</div>
 </BaseLayout>
 

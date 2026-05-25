@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import GsapAnimations from '../components/GsapAnimations.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 
 interface Props {
   title?: string;
@@ -78,6 +79,8 @@ const defaultStructuredData = {
 };
 
 const finalStructuredData = structuredData || defaultStructuredData;
+
+const showWhatsApp = Astro.url.pathname !== '/contact';
 ---
 
 <!DOCTYPE html>
@@ -186,6 +189,8 @@ const finalStructuredData = structuredData || defaultStructuredData;
   <Navbar activePage={activePage} />
 
   <slot />
+
+  {showWhatsApp && <WhatsAppWidget />}
 
   <Footer />
 

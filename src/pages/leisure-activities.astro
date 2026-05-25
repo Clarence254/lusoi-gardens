@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PageCta from '../components/PageCta.astro';
+import TripAdvisorWidget from '../components/TripAdvisorWidget.astro';
 ---
 
 <BaseLayout 
@@ -75,11 +76,14 @@ import PageCta from '../components/PageCta.astro';
     </div>
   </section>
 
-  <PageCta
-    title="Explore Our Experiences"
-    description="Plan your visit and discover everything Lusoi Gardens has to offer."
-    buttonText="Plan Your Visit"
-    buttonHref="/about"
-  />
+  <div class="lusoi-cta-ta-block">
+    <PageCta
+      title="Explore Our Experiences"
+      description="Plan your visit and discover everything Lusoi Gardens has to offer."
+      buttonText="Plan Your Visit"
+      buttonHref="/about"
+    />
+    <TripAdvisorWidget />
+  </div>
 </BaseLayout>
 

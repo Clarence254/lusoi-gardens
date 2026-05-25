@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PageCta from '../components/PageCta.astro';
+import TripAdvisorWidget from '../components/TripAdvisorWidget.astro';
 
 const cabinIntroLead =
   'Lusoi Gardens features five beautifully designed cabins, each with two ensuite bedrooms, offering privacy and comfort for every guest. Every cottage has its own private entrance and a verandah that opens to the most spectacular views. Guests can also enjoy a cozy common lounge, complete with a welcoming fireplace where family and friends gather to bond over stories and a hot cup of cocoa.';
@@ -187,12 +188,15 @@ function bg(url: string) {
     </div>
   </section>
 
-  <PageCta
-    title="Ready to Experience Lusoi Gardens?"
-    description="Perfect for both intimate stays and group getaways, our cabins blend rustic charm with modern convenience, making every visit a memorable retreat."
-    buttonText="Book Your Stay"
-    secondButtonText="Download Rates"
-    secondButtonHref="/Lusoi Gardens 2026 Rates.pdf"
-    secondButtonDownload={true}
-  />
+  <div class="lusoi-cta-ta-block">
+    <PageCta
+      title="Ready to Experience Lusoi Gardens?"
+      description="Perfect for both intimate stays and group getaways, our cabins blend rustic charm with modern convenience, making every visit a memorable retreat."
+      buttonText="Book Your Stay"
+      secondButtonText="Download Rates"
+      secondButtonHref="/Lusoi Gardens 2026 Rates.pdf"
+      secondButtonDownload={true}
+    />
+    <TripAdvisorWidget />
+  </div>
 </BaseLayout>
