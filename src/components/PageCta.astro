@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  buttonText: string;
+  buttonHref?: string;
+  buttonTarget?: '_blank' | '_self';
+  secondButtonText?: string;
+  secondButtonHref?: string;
+  secondButtonDownload?: boolean;
+}
+
+const {
+  title,
+  description,
+  buttonText,
+  buttonHref = '/contact',
+  buttonTarget,
+  secondButtonText,
+  secondButtonHref,
+  secondButtonDownload,
+} = Astro.props;
+
+const rel = buttonTarget === '_blank' ? 'noopener noreferrer' : undefined;
+---
+
+<section class="lusoi-page-cta-wrap">
+  <div class="container">
+    <div class="lusoi-page-cta">
+      <h3>{title}</h3>
+      {description && <p>{description}</p>}
+      <div class="lusoi-cta-actions">
+        <a
+          href={buttonHref}
+          class="btn btn-lusoi"
+          target={buttonTarget}
+          rel={rel}
+        >
+          {buttonText}
+        </a>
+        {secondButtonText && (
+          <a
+            href={secondButtonHref}
+            class="btn btn-lusoi"
+            download={secondButtonDownload || undefined}
+          >
+            {secondButtonText}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lusoi-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+</style>
