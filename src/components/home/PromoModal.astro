@@ -1,0 +1,126 @@
+---
+import { promoModalConfig as config } from '../../config/promoModal.config';
+
+const now = new Date();
+const activeFrom = new Date(`${config.startDate}T00:00:00Z`);
+const activeUntil = new Date(`${config.endDate}T23:59:59Z`);
+const shouldRender = config.enabled && now >= activeFrom && now <= activeUntil;
+
+const waHref = `https://wa.me/${config.whatsapp.phone}?text=${encodeURIComponent(config.whatsapp.message)}`;
+const mailHref = `mailto:${config.email.address}?subject=${encodeURIComponent(config.email.subject)}&body=${encodeURIComponent(config.email.body)}`;
+---
+
+{shouldRender && (
+  <div class="lusoi-promo-overlay" data-lusoi-promo-overlay>
+    <div class="lusoi-promo-card" role="dialog" aria-modal="true" aria-labelledby="lusoi-promo-title" data-lusoi-promo-card>
+      <button type="button" class="lusoi-promo-close" aria-label="Close" data-lusoi-promo-close>&times;</button>
+
+      <p class="lusoi-promo-badge">{config.badge}</p>
+      <h2 id="lusoi-promo-title" class="lusoi-promo-title">{config.title}</h2>
+      <p class="lusoi-promo-body">{config.body}</p>
+
+      <p class="lusoi-promo-price">{config.price}</p>
+      <p class="lusoi-promo-ratetype">{config.rateType}</p>
+
+      <ul class="lusoi-promo-amenities">
+        {config.amenities.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="lusoi-promo-actions">
+        <a href={waHref} class="lusoi-promo-btn lusoi-promo-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+          WhatsApp to Book
+        </a>
+        <a href={mailHref} class="lusoi-promo-btn lusoi-promo-btn-email">
+          Email Reservations
+        </a>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  (function () {
+    const overlay = document.querySelector<HTMLElement>('[data-lusoi-promo-overlay]');
+    if (!overlay) return;
+
+    const STORAGE_KEY = 'lusoi_promo_dismissed';
+    if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
+
+    const card = overlay.querySelector<HTMLElement>('[data-lusoi-promo-card]');
+    const closeBtn = overlay.querySelector<HTMLElement>('[data-lusoi-promo-close]');
+    if (!card || !closeBtn) return;
+
+    let lastFocused: HTMLElement | null = null;
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+    let hasOpened = false;
+
+    function getFocusable(): HTMLElement[] {
+      return Array.prototype.slice.call(
+        card!.querySelectorAll('a[href], button:not([disabled])')
+      );
+    }
+
+    function onKeydown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = getFocusable();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    function cleanupTriggers() {
+      if (delayTimer) clearTimeout(delayTimer);
+      window.removeEventListener('scroll', onScroll);
+    }
+
+    function openModal() {
+      if (hasOpened) return;
+      hasOpened = true;
+      cleanupTriggers();
+      lastFocused = document.activeElement as HTMLElement;
+      overlay!.classList.add('is-open');
+      document.body.classList.add('lusoi-modal-open');
+      document.addEventListener('keydown', onKeydown);
+      const focusable = getFocusable();
+      if (focusable.length) focusable[0].focus();
+    }
+
+    function closeModal() {
+      if (!hasOpened || !overlay!.classList.contains('is-open')) return;
+      overlay!.classList.remove('is-open');
+      document.body.classList.remove('lusoi-modal-open');
+      document.removeEventListener('keydown', onKeydown);
+      sessionStorage.setItem(STORAGE_KEY, '1');
+      if (lastFocused && typeof lastFocused.focus === 'function') {
+        lastFocused.focus();
+      }
+    }
+
+    function onScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (pct >= 40) openModal();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    delayTimer = setTimeout(openModal, 6000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+</script>
