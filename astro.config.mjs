@@ -1,15 +1,12 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import cloudflare from '@astrojs/cloudflare';
-// import netlify from '@astrojs/netlify';
+import netlify from '@astrojs/netlify';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://lusoigardens.com',
-  output: 'server', // Server mode for API routes - static assets served automatically by Pages
-  adapter: cloudflare(),
-  // Uncomment below and comment out cloudflare() above to switch to Netlify
-  // adapter: netlify(),
+  output: 'server', // Server mode for API routes
+  adapter: netlify(),
   integrations: [
     sitemap({
       changefreq: 'weekly',
@@ -23,4 +20,3 @@ export default defineConfig({
     }
   }
 });
-
