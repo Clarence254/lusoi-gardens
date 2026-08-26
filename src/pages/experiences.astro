@@ -1,0 +1,571 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PageCta from '../components/PageCta.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import TripAdvisorWidget from '../components/TripAdvisorWidget.astro';
+
+const romanticFaqs = [
+  {
+    question: 'How far is Lusoi Gardens Naromoru off the Nyeri Nanyuki Highway?',
+    answer: 'Nairobi: 3 hour drive · Nyeri Town: 45 minute drive · Nanyuki Town: 45 minute drive · Nanyuki Airstrip: 25 minute drive.',
+  },
+  {
+    question: 'What makes Lusoi Gardens Naromoru one of the best romantic getaways near Nairobi?',
+    answer: 'Lusoi Gardens offers complete privacy, high-end luxury accommodation, tailored outdoor dining, and sweeping views of Mount Kenya, all within a comfortable 3-hour drive from Nairobi via smooth highways.',
+  },
+  {
+    question: 'Do you offer customized honeymoon packages at Lusoi Gardens?',
+    answer: 'Yes, our honeymoon packages include private villa stays, daily breakfast in bed, candlelit garden dinners, guided nature walks, and personalized touches tailored to newlyweds.',
+  },
+];
+
+const familyFaqs = [
+  {
+    question: 'How far is Lusoi Gardens from Nairobi for a weekend staycation?',
+    answer: 'Lusoi Gardens is approximately a 2.5 to 3-hour drive from Nairobi via the Thika Superhighway and Kenol-Marua dual carriageway, making it an easy weekend road trip destination.',
+  },
+  {
+    question: 'Is Lusoi Gardens suitable for young children?',
+    answer: 'Yes, Lusoi Gardens features spacious lawns, child-friendly dining and accommodation options, nature walks, and a secure environment suited for families with young children and the elderly alike.',
+  },
+];
+
+const corporateFaqs = [
+  {
+    question: 'Why is Lusoi Gardens an ideal venue for a company offsite near Mount Kenya?',
+    answer: 'Lusoi Gardens combines modern meeting technology with outdoor grounds, quiet natural surroundings, and luxury lodging, providing the right balance of productive work time and team bonding.',
+  },
+  {
+    question: 'Do you provide on-site team building facilitators for corporate events?',
+    answer: 'Not at the moment.',
+  },
+];
+
+const weddingFaqs = [
+  {
+    question: 'Where is Lusoi Gardens Naromoru located for guests attending a destination wedding?',
+    answer: 'Lusoi Gardens is located in Naro Moru, Nyeri County, easily accessible via the Nairobi-Nanyuki highway and within close proximity to local airstrips in Nanyuki.',
+  },
+  {
+    question: 'Can we host both the ceremony and reception at Lusoi Gardens?',
+    answer: 'Yes, Lusoi Gardens offers multiple distinct grounds on-site, allowing you to hold your ceremony, cocktail hour, photo session, and reception at one location.',
+  },
+  {
+    question: 'Are there accommodation facilities at Lusoi Gardens?',
+    answer: 'Yes, there are. We have a main house with 4 bedrooms, dining space, sitting room and kitchen, and 5 two bedroom villas with a lounge and kitchenette.',
+  },
+];
+
+const faqPageStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [...romanticFaqs, ...familyFaqs, ...corporateFaqs, ...weddingFaqs].map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Experiences at Lusoi Gardens | Romance, Family, Corporate & Weddings Near Mount Kenya"
+  activePage="experiences"
+  description="Discover experiences at Lusoi Gardens: romantic couples getaways, family staycations, corporate retreats, garden weddings, and adventure excursions near Mount Kenya in Naro Moru."
+  keywords="Lusoi Gardens experiences, romantic getaway Naromoru, family staycation Mount Kenya, corporate retreat Nyeri, garden wedding venue Kenya, Mount Kenya adventure basecamp"
+  ogImage="/images/outdoor-1.jpg"
+  structuredData={faqPageStructuredData}
+  enableGsap={true}
+  gsapPage="marketing"
+>
+  <PageHero title="Experiences" backgroundImage="/images/landing-3.jpg" />
+
+  <PageIntro
+    eyebrow="Discover Lusoi Gardens"
+    title="Ways to Experience Lusoi Gardens"
+    lead="Whether you're planning a romantic escape, a family staycation, a corporate offsite, your wedding day, or an adventure basecamp near Mount Kenya, Lusoi Gardens offers a tailored experience for every kind of visit."
+    narrow
+  />
+
+  <nav class="lusoi-jumpnav" aria-label="Jump to an experience">
+    <div class="container">
+      <ul class="lusoi-jumpnav-list">
+        <li><a href="#romantic">Romantic</a></li>
+        <li><a href="#family">Family</a></li>
+        <li><a href="#corporate">Corporate</a></li>
+        <li><a href="#weddings">Weddings</a></li>
+        <li><a href="#adventure">Adventure</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= Romantic Getaways ================= -->
+  <PageIntro
+    id="romantic"
+    eyebrow="Couples Retreat"
+    title="Romantic Getaways"
+    lead="Rediscover Each Other in Absolute Privacy."
+    narrow
+  />
+
+  <section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>A Secluded Haven for Two</h3>
+            <p>Step away from the city's fast pace and retreat to a secluded haven where time slows down. Lusoi Gardens is thoughtfully designed for couples who value peace, scenic views, and personal space.</p>
+            <p>Every corner of the property, from private garden nooks to open-air lounges, is arranged to give you room to breathe, talk, and truly reconnect with each other.</p>
+          </div>
+        </div>
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/nature-walk2.jpg')" }}></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/DJI_0079.jpg')" }}></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Mornings, Gardens & Firelit Evenings</h3>
+            <p>Wake up to the morning haze over Mount Kenya and the Aberdare Ranges, enjoy private garden breakfasts, nature walks to the river and end your days under clear highland skies surrounded by the warmth of an open bonfire.</p>
+            <p>Whether you're planning a surprise proposal or celebrating your honeymoon or wedding anniversary, Lusoi Gardens is the place for you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="ftco-section">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <h3 class="me-heading">Why Couples Choose Lusoi Gardens Naromoru</h3>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-4 mb-md-0 ftco-animate">
+          <div class="season-card">
+            <h4>Convenient Access</h4>
+            <p>Located in Naro Moru, just a scenic 3-hour drive from Nairobi, making it an effortless romantic getaway or spontaneous weekend escape all year round, not only on Valentine's Day.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4 mb-md-0 ftco-animate">
+          <div class="season-card">
+            <h4>Absolute Privacy</h4>
+            <p>Ensures high seclusion for couples seeking a peaceful couples retreat within the Nyeri / Naromoru area.</p>
+          </div>
+        </div>
+        <div class="col-md-4 ftco-animate">
+          <div class="season-card">
+            <h4>Bespoke Packages</h4>
+            <p>Customized packages for couples such as anniversary getaways, featuring private garden picnics, and late check-outs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <span class="subheading">FAQs</span>
+          <h3 class="me-heading">Frequently Asked Questions</h3>
+        </div>
+      </div>
+      <FaqAccordion items={romanticFaqs} idPrefix="romantic" />
+    </div>
+  </section>
+
+  <PageCta
+    title="Explore Our Couples Packages"
+    description="Plan a private retreat built around the two of you."
+    buttonText="Book Your Couples Package"
+    buttonHref="/contact"
+  />
+
+  <!-- ================= Family Holidays & Weekend Staycations ================= -->
+  <PageIntro
+    id="family"
+    eyebrow="Family & Friends"
+    title="Family Holidays & Weekend Staycations"
+    lead="Space for Kids to Explore, Peace for Adults to Unwind."
+    narrow
+  />
+
+  <section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>An Easy Escape from the City</h3>
+            <p>Just under three hours from Nairobi via smooth tarmac roads, Lusoi Gardens makes spontaneous road trips and family and friend weekends completely stress-free.</p>
+            <p>Let your children trade screen time for open green manicured lawns, fresh air, walks to the river, bike rides and visits to the nearby Ol Pejeta Conservancy and Mount Kenya National Park.</p>
+          </div>
+        </div>
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/outdoor-1.jpg')" }}></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/main-house5.jpg')" }}></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Room for the Whole Family</h3>
+            <p>The main house and villas at Lusoi Gardens comfortably cater for large family groups who enjoy luxury accommodation within the Naromoru, Nyeri and Nanyuki areas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <span class="subheading">FAQs</span>
+          <h3 class="me-heading">Frequently Asked Questions</h3>
+        </div>
+      </div>
+      <FaqAccordion items={familyFaqs} idPrefix="family" />
+    </div>
+  </section>
+
+  <PageCta
+    title="Bring the Whole Family"
+    description="Check villa availability or reserve your weekend staycation."
+    buttonText="View Villas & Rates"
+    buttonHref="/cabins"
+    secondButtonText="Reserve Your Staycation"
+    secondButtonHref="/contact"
+  />
+
+  <!-- ================= Inspiring Corporate Retreats ================= -->
+  <PageIntro
+    id="corporate"
+    eyebrow="Corporate Retreats"
+    title="Inspiring Corporate Retreats"
+    lead="Bring Strategy and Serenity Together."
+    narrow
+  />
+
+  <section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Meet With Purpose</h3>
+            <p>Break away from ordinary boardroom walls and bring your team to an environment that inspires clear thinking and genuine bonding. Lusoi Gardens offers full-service corporate hosting in a quiet, distraction-free environment surrounded by nature.</p>
+            <p>High-speed internet, audiovisual setups, and flexible seating layouts for workshops and executive board sessions are all comfortably accommodated.</p>
+          </div>
+        </div>
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/meeting-room.jpg')" }}></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/outdoor-space.jpg')" }}></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Team Building, Naturally</h3>
+            <p>Our outdoor spaces are designed for facilitator-led team exercises that foster trust and collaboration, alongside fresh, farm-to-table dining and comfortable rooms to leave your team energized.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- <section class="ftco-section ftco-no-pt">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <h3 class="me-heading">Conference Amenities</h3>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-10 ftco-animate">
+          <div class="table-responsive">
+            <table class="table table-bordered lusoi-amenities-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Capacity</th>
+                  <td>Small executive boards (Indoor 10 pax) up to large corporate groups (Outdoor 150 pax)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Location</th>
+                  <td>Naro Moru, off the Nyeri Nanyuki Highway</td>
+                </tr>
+                <tr>
+                  <th scope="row">Amenities</th>
+                  <td>High-speed fiber Wi-Fi, multiple sockets, outdoor breakout spaces, whiteboard</td>
+                </tr>
+                <tr>
+                  <th scope="row">Activities</th>
+                  <td>Team building space, bonfires, guided nature walks, outdoor firepit experience</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <span class="subheading">FAQs</span>
+          <h3 class="me-heading">Frequently Asked Questions</h3>
+        </div>
+      </div>
+      <FaqAccordion items={corporateFaqs} idPrefix="corporate" />
+    </div>
+  </section>
+
+  <PageCta
+    title="Plan Your Corporate Retreat"
+    description="Tell us about your team and we'll tailor a package around your agenda."
+    buttonText="Request a Corporate Proposal"
+    buttonHref="/contact"
+    secondButtonText="Download Rates"
+    secondButtonHref="/Lusoi Gardens Conference and Team Building Rates.pdf"
+    secondButtonDownload={true}
+  />
+
+  <!-- ================= Outdoor & Garden Weddings ================= -->
+  <PageIntro
+    id="weddings"
+    eyebrow="Weddings"
+    title="Outdoor & Garden Weddings"
+    lead="Frame Your Love Story Against Mount Kenya."
+    narrow
+  />
+
+  <section class="ftco-section ftco-no-pb ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Say "I Do" With Mount Kenya as Your Witness</h3>
+            <p>Say your vows surrounded by vibrant gardens and panoramic mountain horizons of Mount Kenya and the Aberdare Ranges, providing wonderful backdrops for your wedding photographs and video.</p>
+            <p>Lusoi Gardens offers a breathtaking, lush, manicured outdoor wedding venue with a section specially allocated to caterers for both grand celebrations and intimate gatherings, with ample and secure parking.</p>
+          </div>
+        </div>
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/outdoor-1.jpg')" }}></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section ftco-no-pt">
+    <div class="container-fluid px-0">
+      <div class="row no-gutters align-items-stretch">
+        <div class="col-md-6 ftco-animate">
+          <div class="me-detail-img" style={{ backgroundImage: "url('/images/_DSC9330.jpg')" }}></div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center ftco-animate">
+          <div class="me-detail-text">
+            <h3>Villas Ready for Your Bridal Party</h3>
+            <p>Our villas and main house can also be booked as bridal dressing suites, with on-site overnight accommodation for the bridal party.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ftco-section">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-8 text-center ftco-animate">
+          <span class="subheading">FAQs</span>
+          <h3 class="me-heading">Frequently Asked Questions</h3>
+        </div>
+      </div>
+      <FaqAccordion items={weddingFaqs} idPrefix="weddings" />
+    </div>
+  </section>
+
+  <PageCta
+    title="Begin Planning Your Wedding"
+    description="Let's walk the grounds together and build a day that's entirely yours."
+    buttonText="Schedule a Venue Tour"
+    buttonHref="/contact"
+    secondButtonText="Request Wedding Packages"
+    secondButtonHref="/contact"
+  />
+
+  <!-- ================= Adventure Excursions ================= -->
+  <PageIntro
+    id="adventure"
+    eyebrow="Adventure"
+    title="Adventure Excursions"
+    lead="Your Highland Basecamp in Naro Moru. Thanks to its proximity to the Naromoru Mount Kenya Gate (15-20 kilometers, at an elevation of 2,400 m / 7,870 ft), Lusoi Gardens serves as a convenient basecamp for morning entry to Mount Kenya National Park for day hikes, and for bird-watching excursions at the Naromoru River, around 10 kilometers away. One can also visit the Mau Mau Caves, 15 to 20 kilometers away."
+    narrow
+  />
+
+  <section class="ftco-section ftco-no-pt lusoi-adventure-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="pricing-entry d-flex ftco-animate">
+            <div class="img" style={{ backgroundImage: "url('/images/mtkenya-park.jpg')" }}></div>
+            <div class="desc pl-3">
+              <div class="d-block text">
+                <h3><span>Mount Kenya Gate</span></h3>
+                <span class="price">15-20 km</span>
+              </div>
+              <div class="d-block">
+                <p>Basecamp for morning entry into Mount Kenya National Park for day hikes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pricing-entry d-flex ftco-animate">
+            <div class="img" style={{ backgroundImage: "url('/images/nature-walk.jpg')" }}></div>
+            <div class="desc pl-3">
+              <div class="d-block text">
+                <h3><span>Naromoru River</span></h3>
+                <span class="price">~10 km</span>
+              </div>
+              <div class="d-block">
+                <p>Bird-watching excursions along the riverbanks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="pricing-entry d-flex ftco-animate">
+            <div class="img" style={{ backgroundImage: "url('/images/aberdare-national-park.jpg')" }}></div>
+            <div class="desc pl-3">
+              <div class="d-block text">
+                <h3><span>Mau Mau Caves</span></h3>
+                <span class="price">15-20 km</span>
+              </div>
+              <div class="d-block">
+                <p>A historic highland excursion for the curious traveler.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Closing CTA ================= -->
+  <div class="lusoi-cta-ta-block">
+    <PageCta
+      title="Ready to Visit?"
+      description="Whether you're booking a staycation, planning an event, or stopping by on your travel route, we look forward to hosting you."
+      buttonText="Check Availability"
+      buttonHref="/contact"
+      secondButtonText="Explore Packages"
+      secondButtonHref="/contact"
+    />
+    <TripAdvisorWidget />
+  </div>
+</BaseLayout>
+
+<style>
+  .lusoi-jumpnav {
+    background: var(--lusoi-cream);
+    padding: 18px 0;
+  }
+
+  .lusoi-jumpnav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lusoi-jumpnav-list a {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid var(--lusoi-gold);
+    border-radius: 999px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lusoi-heading);
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .lusoi-jumpnav-list a:hover {
+    background: var(--lusoi-gold);
+    color: #fff;
+  }
+
+  .lusoi-amenities-table th {
+    width: 180px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    color: var(--lusoi-heading);
+    background: var(--lusoi-cream);
+    vertical-align: middle;
+  }
+
+  .lusoi-amenities-table td {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--lusoi-text);
+    vertical-align: middle;
+  }
+
+  .lusoi-adventure-section .pricing-entry {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .lusoi-adventure-section .pricing-entry .img {
+    border-radius: 10px;
+    width: 100%;
+    height: 160px;
+    margin-bottom: 16px;
+  }
+
+  .lusoi-adventure-section .pricing-entry .desc {
+    width: 100%;
+    padding-left: 0 !important;
+  }
+
+  :global(#romantic),
+  :global(#family),
+  :global(#corporate),
+  :global(#weddings),
+  :global(#adventure) {
+    scroll-margin-top: 100px;
+  }
+</style>

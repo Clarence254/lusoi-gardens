@@ -9,7 +9,7 @@ A modern, responsive website for Lusoi Gardens resort built with Astro. The site
   - Home page with hero slider and featured content
   - About page with resort information
   - Rooms page showcasing accommodations
-  - Leisure Activities page highlighting on-site activities
+  - Experiences page highlighting romantic, family, corporate, wedding & adventure offerings
   - Nearby Attractions page featuring local destinations
   - Contact page with contact form and map
 - **Component-Based Architecture**: Reusable components for navigation, footer, and layouts
@@ -42,7 +42,7 @@ lusoi-gardens/
 │       ├── index.astro   # Home page
 │       ├── about.astro
 │       ├── rooms.astro
-│       ├── leisure-activities.astro
+│       ├── experiences.astro
 │       ├── nearby-attractions.astro
 │       └── contact.astro
 ├── astro.config.mjs      # Astro configuration
@@ -123,11 +123,13 @@ Information about Lusoi Gardens including:
 ### Rooms (`/rooms`)
 Showcase of available accommodations with details and pricing.
 
-### Leisure Activities (`/leisure-activities`)
-Activities available at the resort:
-- For Families & Kids: Trampoline Zone, Bouncing Castle, Picnic & Snack Corner
-- For Adventurers: Mountain Bike Trails, Nature Walks, Photography Spots
-- For Relaxation Seekers: Garden Lounges, Outdoor Café, Evening Bonfire
+### Experiences (`/experiences`)
+Audience-based experiences at the resort, each with its own FAQs and call to action:
+- Romantic Getaways
+- Family Holidays & Weekend Staycations
+- Inspiring Corporate Retreats
+- Outdoor & Garden Weddings
+- Adventure Excursions
 
 ### Nearby Attractions (`/nearby-attractions`)
 Information about nearby destinations:

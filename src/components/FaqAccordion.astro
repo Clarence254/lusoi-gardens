@@ -1,0 +1,121 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  idPrefix: string;
+}
+
+const { items, idPrefix } = Astro.props;
+const accordionId = `accordion-${idPrefix}`;
+---
+
+<div class="lusoi-faq-accordion" id={accordionId}>
+  {items.map((item, i) => {
+    const collapseId = `${idPrefix}-faq-${i}`;
+    return (
+      <div class="lusoi-faq-item">
+        <h4 class="lusoi-faq-question">
+          <button
+            class="lusoi-faq-toggle collapsed"
+            type="button"
+            data-toggle="collapse"
+            data-target={`#${collapseId}`}
+            aria-expanded="false"
+            aria-controls={collapseId}
+          >
+            <span>{item.question}</span>
+            <span class="lusoi-faq-icon" aria-hidden="true"></span>
+          </button>
+        </h4>
+        <div
+          id={collapseId}
+          class="collapse lusoi-faq-answer"
+          data-parent={`#${accordionId}`}
+        >
+          <p>{item.answer}</p>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .lusoi-faq-accordion {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .lusoi-faq-item {
+    border-bottom: 1px solid var(--lusoi-cream-dark);
+  }
+
+  .lusoi-faq-item:first-child {
+    border-top: 1px solid var(--lusoi-cream-dark);
+  }
+
+  .lusoi-faq-question {
+    margin: 0;
+  }
+
+  .lusoi-faq-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 22px 4px;
+    text-align: left;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--lusoi-heading);
+    cursor: pointer;
+  }
+
+  .lusoi-faq-icon {
+    position: relative;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .lusoi-faq-icon::before,
+  .lusoi-faq-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: var(--lusoi-gold);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease;
+  }
+
+  .lusoi-faq-icon::before {
+    width: 14px;
+    height: 2px;
+  }
+
+  .lusoi-faq-icon::after {
+    width: 2px;
+    height: 14px;
+  }
+
+  .lusoi-faq-toggle:not(.collapsed) .lusoi-faq-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg) scale(0);
+  }
+
+  .lusoi-faq-answer p {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--lusoi-text);
+    padding: 0 4px 22px;
+    margin: 0;
+  }
+</style>

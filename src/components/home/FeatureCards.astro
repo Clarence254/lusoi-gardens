@@ -13,16 +13,8 @@ const cards = [
     icon: 'flaticon-car',
     title: 'Curated Experiences',
     description: 'Guided walks, nature moments and memorable adventures.',
-    link: '/nearby-attractions',
+    link: '/experiences',
     linkText: 'Explore experiences',
-  },
-  {
-    image: '/images/bonfire.jpg',
-    icon: 'flaticon-spa',
-    title: 'Reconnect in Nature',
-    description: 'Unwind by the fire, breathe deeply, and be present.',
-    link: '/leisure-activities',
-    linkText: 'View activities',
   },
 ];
 ---
@@ -31,11 +23,11 @@ const cards = [
   <div class="container">
     <div class="lusoi-intro ftco-animate">
       <span class="lusoi-eyebrow">Designed for rest, inspired by nature</span>
-      <h2>Stay. Experience. Reconnect.</h2>
+      <h2>Experience Lusoi Gardens</h2>
     </div>
-    <div class="row">
+    <div class="row justify-content-center">
       {cards.map((card) => (
-        <div class="col-md-4 mb-4 mb-md-0">
+        <div class="col-md-6 col-lg-5 mb-4 mb-md-0">
           <article class="lusoi-feature-card ftco-animate">
             <div
               class="card-img-wrap"
