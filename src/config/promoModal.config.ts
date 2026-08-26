@@ -58,9 +58,9 @@ export const promoModalConfig: PromoModalConfig = {
 
   // Placeholder window — replace with the real campaign dates.
   startDate: '2026-08-18',
-  endDate: '2026-09-18',
+  endDate: '2026-10-03',
 
-  badge: 'Special Holiday Offer',
+  badge: 'Special Offer',
   title: 'Cozy Up at Lusoi Gardens',
   body: 'Enjoy a peaceful getaway in our spacious suite featuring a private lounge, fully equipped kitchenette, and fireplace.',
   price: 'Ksh 10,000 / Night (BB)',
