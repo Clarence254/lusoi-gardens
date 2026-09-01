@@ -15,11 +15,16 @@ import TripAdvisorWidget from '../components/TripAdvisorWidget.astro';
   enableGsap={true}
   gsapPage="marketing"
 >
-  <PageHero title="Plan Your Visit" backgroundImage="/images/landing-3.jpg" />
+  <PageHero title="About Us" backgroundImage="/images/landing-3.jpg" />
 
 	<PageIntro
-		title="Plan Your Visit"
-		lead="Ready to visit Lusoi Gardens? Whether you are planning a weekend family getaway, a mid-week corporate retreat, or a quiet escape with friends, this guide covers everything you need to know before you arrive, from how to get here and what the weather is like, to what to pack and when to visit."
+		title="About Us"
+		lead={[
+			"Nestled at the foothills of Mount Kenya, with the rolling Aberdare Ranges framing the horizon, Lusoi Gardens was born from a dream, a dream to celebrate Kenya’s vibrant birdlife and the timeless rhythm of nature.",
+			"From the whisper of the river trails to the glow of a bonfire under starlit skies, every detail of Lusoi Gardens was inspired by the land itself. The cabins echo the warmth of traditional Kenyan hospitality, while the gardens bloom with colors that mirror the country’s rich biodiversity.",
+			"Here, families gather to reconnect, friends share laughter by the fire, and couples find quiet moments of serenity. It is more than a retreat, it is a sanctuary where nature’s magic encourages closeness, reflection, and rejuvenation.",
+			"Against the majestic backdrop of Mount Kenya and the Aberdares, Lusoi Gardens invites you to slow down, breathe deeply, and rediscover the joy of togetherness."
+		]}
 	/>
 
 	<!-- Visitor's Guide - Alternating Blocks -->

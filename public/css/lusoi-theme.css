@@ -301,6 +301,24 @@ h1, h2, h3, h4, h5,
   margin: 0 auto;
 }
 
+.lusoi-values-band .lusoi-values {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--lusoi-text);
+  text-align: center;
+  max-width: none;
+  margin: 0 auto 1.25rem;
+}
+
+.lusoi-values-band + .lusoi-feature-cards {
+  padding-top: 24px;
+}
+
+.lusoi-values-band + .lusoi-feature-cards .lusoi-intro {
+  padding-top: 0;
+}
+
 /* Intro section */
 .lusoi-intro {
   text-align: center;
@@ -1031,6 +1049,10 @@ h1, h2, h3, h4, h5,
   line-height: 1.8;
   color: var(--lusoi-text);
   margin: 0;
+}
+
+.lusoi-lead + .lusoi-lead {
+  margin-top: 1.25rem;
 }
 
 .ftco-section h2,

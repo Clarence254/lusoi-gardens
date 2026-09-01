@@ -3,12 +3,13 @@ interface Props {
   id?: string;
   eyebrow?: string;
   title: string;
-  lead?: string;
+  lead?: string | string[];
   narrow?: boolean;
 }
 
 const { id, eyebrow, title, lead, narrow = false } = Astro.props;
 const colClass = narrow ? 'col-md-8' : 'col-md-10';
+const leadParagraphs = Array.isArray(lead) ? lead : lead ? [lead] : [];
 ---
 
 <section id={id} class="ftco-section lusoi-page-intro">
@@ -17,7 +18,7 @@ const colClass = narrow ? 'col-md-8' : 'col-md-10';
       <div class={`${colClass} text-center`}>
         {eyebrow && <span class="subheading">{eyebrow}</span>}
         <h2>{title}</h2>
-        {lead && <p class="lusoi-lead">{lead}</p>}
+        {leadParagraphs.map((paragraph) => <p class="lusoi-lead">{paragraph}</p>)}
         <slot />
       </div>
     </div>
