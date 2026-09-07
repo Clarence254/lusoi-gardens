@@ -4,9 +4,14 @@ const slides = [
   '/images/exterior-3.jpg',
   '/images/exterior-1.jpg',
   '/images/room-ft2.jpg',
-  '/images/_DSC9330.jpg',
   '/images/outdoor-space.jpg',
-  '/images/main-house-7.jpg',
+  '/images/main-house7.jpg',
+  '/images/dining-2.jpeg',
+  '/images/dining.jpeg',
+  '/images/firepit-1.jpeg',
+  '/images/outdoor-3.jpeg',
+  '/images/outdoor-6.jpeg',
+  '/images/cabin-1.jpeg',
 ];
 ---
 
@@ -15,7 +20,7 @@ const slides = [
     {slides.map((src, index) => (
       <div
         class="lusoi-hero-slide"
-        style={`background-image: url(${src}); animation-delay: ${index * 6}s;`}
+        style={`background-image: url(${src}); animation-delay: ${index * 6}s; animation-duration: ${slides.length * 6}s;`}
       >
       </div>
     ))}
