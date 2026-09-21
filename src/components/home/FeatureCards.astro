@@ -26,8 +26,12 @@ const cards = [
       <h2>Experience Lusoi Gardens</h2>
     </div>
     <div class="row justify-content-center">
-      {cards.map((card) => (
-        <div class="col-md-6 col-lg-5 mb-4 mb-md-0">
+      {cards.map((card, index) => (
+        <div
+          class={`col-md-6 col-lg-5 mb-4 mb-md-0 ${
+            index === 0 ? 'order-2 order-md-1' : 'order-1 order-md-2'
+          }`}
+        >
           <article class="lusoi-feature-card ftco-animate">
             <div
               class="card-img-wrap"
